@@ -9,12 +9,6 @@
 	},
 	"upload_source_maps": true,
 	"vars": {
-		"VALUE_FROM_CLOUDFLARE": "ns1.aldoku.com"
-				"VALUE_FROM_CLOUDFLARE": "ns2.aldoku.com"
-				"VALUE_FROM_CLOUDFLARE": "ns1.aldoku.id"
-				"VALUE_FROM_CLOUDFLARE": "ns2.aldoku.id"
-
-
-
+		"VALUE_FROM_CLOUDFLARE": "ns1.aldoku.com, ns2.aldoku.com, ns1.aldoku.id, ns2.aldoku.id"
 	}
 }
