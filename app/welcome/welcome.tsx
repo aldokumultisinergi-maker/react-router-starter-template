@@ -19,7 +19,7 @@ export function Welcome(_props: { message?: string }) {
 				<div className="flex-1 flex flex-col items-center gap-6 min-h-0">
 					<header className="flex flex-col items-center gap-2">
 						<img
-							src="/l1.webp"
+							src="https://aldoku.id/l1.webp"
 							alt="PT Aldoku Multi Sinergi"
 							className="h-16 w-auto object-contain"
 						/>
