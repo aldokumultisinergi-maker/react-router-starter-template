@@ -1,69 +1,79 @@
-import logoDark from "./logo-dark.svg";
 import logoLight from "./logo-light.svg";
 
-export function Welcome({ message }: { message: string }) {
-	const nameservers = message.split(/[\s,]+/).filter(Boolean);
+const domains = [
+	{
+		domain: "aldoku.com",
+		nameservers: ["ns1.aldoku.id", "ns2.aldoku.id"],
+	},
+	{
+		domain: "aldoku.id",
+		nameservers: ["ns1.aldoku.com", "ns2.aldoku.com"],
+	},
+];
 
-	// kelompokkan NS per domain: ns1.aldoku.com -> aldoku.com
-	const groups: Record<string, string[]> = {};
-	for (const ns of nameservers) {
-		const domain = ns.split(".").slice(1).join(".");
-		(groups[domain] ||= []).push(ns);
-	}
-
+// `message` masih diterima supaya home.tsx tidak error, tapi tidak dipakai lagi
+export function Welcome(_props: { message?: string }) {
 	return (
-		<main className="flex items-center justify-center pt-16 pb-4">
-			<div className="flex-1 flex flex-col items-center gap-16 min-h-0">
-				<header className="flex flex-col items-center gap-9">
-					<div className="w-[500px] max-w-[100vw] p-4">
+		<div className="min-h-screen bg-white text-gray-900">
+			<main className="flex items-center justify-center pt-8 pb-6">
+				<div className="flex-1 flex flex-col items-center gap-6 min-h-0">
+					<header className="flex flex-col items-center gap-2">
 						<img
-							src={logoLight}
-							alt="React Router"
-							className="block w-full dark:hidden"
+							src="/l1.webp"
+							alt="PT Aldoku Multi Sinergi"
+							className="h-16 w-auto object-contain"
 						/>
-						<img
-							src={logoDark}
-							alt="React Router"
-							className="hidden w-full dark:block"
-						/>
-					</div>
-				</header>
-				<div className="max-w-[360px] w-full space-y-6 px-4">
-					<nav className="rounded-3xl border border-gray-200 p-6 dark:border-gray-700 space-y-5">
-						<div className="space-y-2 text-center">
-							<p className="text-lg font-semibold leading-6 text-gray-900 dark:text-gray-100">
-								Informasi Nameserver
-							</p>
-							<p className="text-sm leading-5 text-gray-600 dark:text-gray-300">
-								Domain di bawah ini diarahkan ke nameserver berikut. Gunakan
-								data ini untuk mengecek atau mengatur DNS domain.
-							</p>
+						<div className="w-[320px] max-w-[100vw] p-4">
+							<img
+								src={logoLight}
+								alt="React Router"
+								className="block w-full"
+							/>
 						</div>
-
-						{Object.entries(groups).map(([domain, list]) => (
-							<div
-								key={domain}
-								className="rounded-2xl border border-gray-200 p-4 dark:border-gray-700 text-center"
-							>
-								<p className="font-semibold text-blue-700 dark:text-blue-500">
-									{domain}
+					</header>
+					<div className="max-w-[760px] w-full px-4">
+						<nav className="rounded-3xl border border-gray-200 bg-white p-6 space-y-5">
+							<div className="space-y-2 text-center">
+								<p className="text-lg font-semibold leading-6 text-gray-900">
+									NAME SERVER PT. ALDOKU MULTI SINERGI
 								</p>
-								<ul className="mt-2 space-y-1">
-									{list.map((ns) => (
-										<li key={ns} className="font-mono text-sm leading-normal">
-											{ns}
-										</li>
-									))}
-								</ul>
+								<p className="text-sm leading-5 text-gray-600">
+									Berikut nameserver (NS) yang saat ini digunakan oleh
+									masing-masing domain.
+								</p>
 							</div>
-						))}
 
-						<p className="text-center text-xs text-gray-500 dark:text-gray-400">
-							&copy; {new Date().getFullYear()} PT ALDOKU MULTI SINERGI
-						</p>
-					</nav>
+							<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+								{domains.map(({ domain, nameservers }) => (
+									<div
+										key={domain}
+										className="rounded-2xl border border-gray-200 p-4 text-center"
+									>
+										<p className="font-semibold text-blue-700">{domain}</p>
+										<p className="text-xs text-gray-500">
+											mengarah ke nameserver:
+										</p>
+										<ul className="mt-2 space-y-1">
+											{nameservers.map((ns) => (
+												<li
+													key={ns}
+													className="font-mono text-sm leading-normal text-gray-900"
+												>
+													{ns}
+												</li>
+											))}
+										</ul>
+									</div>
+								))}
+							</div>
+
+							<p className="text-center text-xs text-gray-500">
+								&copy; {new Date().getFullYear()} PT ALDOKU MULTI SINERGI
+							</p>
+						</nav>
+					</div>
 				</div>
-			</div>
-		</main>
+			</main>
+		</div>
 	);
 }
